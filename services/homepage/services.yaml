@@ -23,3 +23,7 @@
     - Tools:
         description: Admin box, ssh ev1605@10.10.20.7
         ping: 10.10.20.7
+    - Tailscale:
+        href: https://login.tailscale.com/admin/machines
+        description: ts-gw subnet router 10.10.20.9
+        ping: 10.10.20.9
