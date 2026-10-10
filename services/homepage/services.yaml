@@ -1,0 +1,25 @@
+- Infrastructure:
+    - Proxmox:
+        href: https://10.10.10.10:8006
+        description: pve01 hypervisor
+        ping: 10.10.10.10
+    - Router:
+        description: mt-router 10.10.10.1 (WinBox / SSH)
+        ping: 10.10.10.1
+    - Switch:
+        href: http://10.10.10.2
+        description: sw-core TL-SG108E
+        ping: 10.10.10.2
+
+- Services:
+    - Pi-hole:
+        href: http://10.10.20.5/admin
+        description: DNS and ad blocking
+        siteMonitor: http://10.10.20.5/admin
+    - Uptime-Kuma:
+        href: http://10.10.20.6:3001
+        description: Monitoring and alerts
+        siteMonitor: http://10.10.20.6:3001
+    - Tools:
+        description: Admin box, ssh ev1605@10.10.20.7
+        ping: 10.10.20.7
