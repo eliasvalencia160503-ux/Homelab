@@ -1,7 +1,5 @@
 # Homelab
 
-# Homelab
-
 A segmented, virtualized lab built on Proxmox VE behind its own MikroTik router. I use it to practice infrastructure and network administration hands-on, and I document every build step, decision and failure in this repo.
 
 ## At a glance
@@ -36,7 +34,7 @@ flowchart LR
 | 30 | CLIENTS | 10.10.30.0/24 | 10.10.30.1 | DHCP .100–.199 |
 | 40 | DMZ | 10.10.40.0/24 | 10.10.40.1 | Static only |
 
-On the switch, the router's untagged VLAN 10 is the switch's native VLAN 1. See [ADR 003](<docs/decisions/003 -Native vlan on the router and switch.md>) for why.
+On the switch, the router's untagged VLAN 10 is the switch's native VLAN 1. See [ADR 003](docs/decisions/003-native-vlan.md) for why.
 
 ### Physical ports
 
@@ -81,7 +79,7 @@ The MikroTik forward chain allows only what each zone needs. Anything else betwe
 - The DMZ is left out of the router's `LAN` interface list, so DMZ hosts can't reach the router's management services at all.
 - Return traffic for allowed connections is handled by the established/related rules above the custom ones.
 
-Details and reasoning: [ADR 006](docs/decisions/006-Firewall-policy-between-VLANs.md)
+Details and reasoning: [ADR 006](docs/decisions/006-firewall-policy.md)
 
 ## Services
 
@@ -113,6 +111,8 @@ journal/       Dated build notes, including break-and-fix exercises
 network/
   routeros/    MikroTik config exports
   switch/      Switch VLAN and port layout
+services/
+  homepage/    Homepage dashboard config
 ```
 
 ## Decision records
@@ -123,7 +123,8 @@ network/
 | [002](docs/decisions/002-vlan-plan.md) | VLAN and subnet plan |
 | [003](docs/decisions/003-native-vlan.md) | Native VLAN handling on the switch |
 | [004](docs/decisions/004-ext4-storage.md) | ext4 instead of ZFS for Proxmox storage |
-| [005](docs/decisions/005-firewall-policy.md) | Inter-VLAN firewall policy |
+| [005](docs/decisions/005-pihole-dns.md) | Pi-hole as DNS for the lab |
+| [006](docs/decisions/006-firewall-policy.md) | Inter-VLAN firewall policy |
 
 ## What I've broken (on purpose) and learned
 
