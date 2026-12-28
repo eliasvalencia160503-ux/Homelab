@@ -36,7 +36,7 @@ flowchart LR
 | 30 | CLIENTS | 10.10.30.0/24 | 10.10.30.1 | DHCP .100–.199 |
 | 40 | DMZ | 10.10.40.0/24 | 10.10.40.1 | Static only |
 
-On the switch, the router's untagged VLAN 10 is the switch's native VLAN 1. See [ADR 003]([003](docs/decisions/003%20-Native%20vlan%20on%20the%20router%20and%20switch.md) for why.
+On the switch, the router's untagged VLAN 10 is the switch's native VLAN 1. See [ADR 003](<docs/decisions/003 -Native vlan on the router and switch.md>) for why.
 
 ### Physical ports
 
@@ -81,7 +81,7 @@ The MikroTik forward chain allows only what each zone needs. Anything else betwe
 - The DMZ is left out of the router's `LAN` interface list, so DMZ hosts can't reach the router's management services at all.
 - Return traffic for allowed connections is handled by the established/related rules above the custom ones.
 
-Details and reasoning: [ADR 005](docs/decisions/006 - Firewall policy between VLANs)
+Details and reasoning: [ADR 006](docs/decisions/006-Firewall-policy-between-VLANs.md)
 
 ## Services
 
